@@ -44,6 +44,14 @@
 | 台灣周邊海岸線 | Natural Earth |
 | 水庫、列車和其他圖層 | 為 [Mini Taiwan Pulse](https://github.com/ianlkl11234s/mini-taiwan-pulse) 收集的資料 |
 
+## 怎麼做到的
+
+- **高度存在顏色裡。** 每張圖磚都是 PNG 圖片，一個像素的紅、綠、藍數值可以換算成高度（公尺），瀏覽器再把它還原成地形。見 [`dem.js`](src/engine/dem.js)。
+- **地形分兩圈載入。** 近處精細，遠處粗略。每一格畫面最多建兩塊，並控制在約 12 毫秒內，所以拖動時仍然順暢。見 [`chunks.js`](src/engine/chunks.js)。
+- **河道是從地形算出來的。** 程式讓水在約 2.6 億個網格上往低處流，再統計每一格流過多少水，畫成「River Sim」圖層。見 [`bake_flow_accum.py`](scripts/bake_flow_accum.py)。
+- **颱風全靠數學。** 它沒有用到圖片或氣象資料。雲的起伏和紋理來自同一條公式，所以颱風眼、眼牆和雨帶一定對得上。見 [`typhoon.js`](src/engine/typhoon.js)。
+- **你停下來，它也休息。** 畫面沒有動靜時，地圖只畫一張清晰的靜止畫面就停止，比較省電。見 [`index.js`](src/engine/index.js)。
+
 ## 在自己的電腦執行
 
 你需要 [Node.js](https://nodejs.org) 22 以上版本。地形檔不在這個 repo 裡，請指定網站讀取我們的檔案：

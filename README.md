@@ -44,6 +44,14 @@ Don't use this map for hiking or navigation.
 | Coastlines around Taiwan | Natural Earth |
 | Reservoirs, trains and other layers | Collected for [Mini Taiwan Pulse](https://github.com/ianlkl11234s/mini-taiwan-pulse) |
 
+## How it works
+
+- **Heights are stored as colors.** Each map tile is a PNG picture, and the red, green and blue values of a pixel add up to a height in meters. The browser turns them back into terrain. See [`dem.js`](src/engine/dem.js).
+- **Terrain loads in two rings.** Near you it is detailed, and farther away it is coarser. At most two pieces are built per frame, within about 12 milliseconds, so dragging stays smooth. See [`chunks.js`](src/engine/chunks.js).
+- **Rivers come from the terrain itself.** A script lets water run downhill across about 260 million grid cells and counts how much passes through each one. Those counts draw the "River Sim" layer. See [`bake_flow_accum.py`](scripts/bake_flow_accum.py).
+- **The typhoon is all math.** It uses no images or weather data. One formula shapes both the cloud surface and its texture, so the eye, the eyewall and the rain bands always line up. See [`typhoon.js`](src/engine/typhoon.js).
+- **It rests when you do.** When nothing moves, the map draws one sharp frame and stops, which saves battery. See [`index.js`](src/engine/index.js).
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or later. Terrain files are not in this repository, so tell the site to read ours:
